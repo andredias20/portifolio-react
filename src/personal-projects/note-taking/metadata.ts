@@ -5,8 +5,8 @@ export default {
   slug: "note-taking",
   title: { pt: "Notecraft", en: "Notecraft" },
   description: {
-    pt: "Espaço de notas com editor em blocos e um servidor MCP que permite controlar o que um assistente de IA pode ler ou editar.",
-    en: "A note-taking workspace with a block editor and a built-in MCP server that lets you control what an AI assistant can read or edit.",
+    pt: "Espaço de documentação para equipes com editor em blocos, busca no conteúdo e integração com assistentes de IA. Cada equipe controla o que o assistente pode ler ou alterar.",
+    en: "A team documentation workspace with a block editor, full-text search and AI integrations. Teams control what each assistant can read or change.",
   },
   tags: ["Go", "Inertia", "React", "PostgreSQL", "MCP"],
   status: { pt: "Público no GitHub", en: "Public on GitHub" },

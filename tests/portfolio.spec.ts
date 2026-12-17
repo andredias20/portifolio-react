@@ -256,3 +256,29 @@ test("terminal status bar keeps its styling and separates labels at all widths",
     }
   }
 });
+
+for (const [slug, language, count] of [
+  ["b2b-sync-angular", "pt", 5],
+  ["note-taking", "en", 3],
+] as const) {
+  test(`gallery navigation for ${slug}`, async ({ page }) => {
+    await page.addInitScript((lang) => localStorage.setItem("portfolio-language", lang), language);
+    await page.goto(`/projects/${slug}`);
+    const gallery = page.locator(".project-gallery");
+    const next = gallery.getByRole("button", {
+      name: language === "pt" ? "Próxima tela" : "Next screenshot",
+    });
+    const images = new Set();
+    for (let i = 1; i <= count; i++) {
+      await expect(gallery.locator("b")).toHaveText(`${i} / ${count}`);
+      const img = gallery.locator("img");
+      await expect.poll(() => img.evaluate((el) => el.naturalWidth)).toBeGreaterThan(0);
+      images.add(await img.getAttribute("src"));
+      await next.click();
+    }
+    expect(images.size).toBe(count);
+    await expect(gallery.locator("b")).toHaveText(`1 / ${count}`);
+    await next.press("ArrowLeft");
+    await expect(gallery.locator("b")).toHaveText(`${count} / ${count}`);
+  });
+}
