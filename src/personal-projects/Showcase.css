@@ -1,0 +1,28 @@
+.showcase {
+  max-width: 900px;
+  line-height: 1.7;
+}
+.showcase h2 { margin: 2rem 0 0.5rem; }
+.showcase p, .showcase figcaption { color: var(--muted); }
+.showcase a { color: var(--accent); text-decoration: underline; }
+.showcase figure { margin: 2rem 0; }
+.showcase img {
+  display: block;
+  max-width: 100%;
+  max-height: 75vh;
+  margin: 0 auto 0.75rem;
+  border-radius: 8px;
+}
+.showcase dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.showcase dl div {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+.showcase dd { margin: 0; color: var(--accent); font-size: 1.4rem; }

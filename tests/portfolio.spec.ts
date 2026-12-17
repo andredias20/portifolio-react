@@ -29,7 +29,7 @@ test("home links to the full professional introduction and preserves language", 
   ).toBeVisible();
   await page.locator(".page-flow").click();
   await expect(page).toHaveURL("/projects");
-  await page.locator(".project-card").click();
+  await page.locator('.project-card[href="/projects/portfolio"]').click();
   await expect(
     page.getByRole("heading", { name: "A website to tell my story." }),
   ).toBeVisible();
@@ -132,6 +132,8 @@ for (const width of [320, 390, 768, 1440])
         "/about",
         "/projects",
         "/projects/portfolio",
+        "/projects/b2b-sync-angular",
+        "/projects/note-taking",
         "/articles",
         "/setup",
         "/life",
@@ -163,7 +165,7 @@ test("project code loads on demand and its custom elements escape shell layout r
   await page.goto("/");
   await page.goto("/projects");
   expect(loadedPages).toHaveLength(0);
-  await page.locator(".project-card").click();
+  await page.locator('.project-card[href="/projects/portfolio"]').click();
   await expect(page.locator(".portfolio-case-study")).toBeVisible();
   expect(loadedPages.length).toBeGreaterThan(0);
   const display = await page
