@@ -1,5 +1,5 @@
 import type { ProjectMetadata } from "../../portfolio/projects";
-import preview from "./icon.svg";
+import preview from "./dashboard.webp";
 
 export default {
   slug: "b2b-sync-angular",

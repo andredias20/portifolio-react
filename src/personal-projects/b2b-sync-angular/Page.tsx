@@ -1,5 +1,18 @@
 import type { Language } from "../../portfolio/content";
+import dashboard from "./dashboard.webp";
+import dark from "./dark.webp";
+import filters from "./filters.webp";
+import mobile from "./mobile.webp";
+import login from "./login.webp";
 import "../Showcase.css";
+
+const screens = [
+  { src: dashboard, pt: "Vendas, repasses previstos e recebidos e divergências", en: "Sales, expected and received payouts, and discrepancies" },
+  { src: filters, pt: "Filtros por situação, plataforma e conexão", en: "Filters by status, platform and connection" },
+  { src: dark, pt: "Conciliação de repasses no tema escuro", en: "Payout reconciliation in dark mode" },
+  { src: mobile, pt: "Indicadores de vendas no celular", en: "Sales metrics on mobile" },
+  { src: login, pt: "Acesso à conta", en: "Account sign-in" },
+];
 
 export default function Page({ language }: { language: Language }) {
   const pt = language === "pt";
@@ -8,18 +21,18 @@ export default function Page({ language }: { language: Language }) {
       <a href="https://github.com/andredias20/b2b-sync-angular">
         {pt ? "Ver código no GitHub" : "View source on GitHub"}
       </a>
-      <h2>{pt ? "Como identificar um repasse divergente" : "Spotting a payout discrepancy"}</h2>
+      <h2>{pt ? "Conciliação de repasses" : "Payout reconciliation"}</h2>
       <p>{pt
-        ? "A venda fica pendente até a chegada do repasse. O sistema compara os valores e marca a operação como conciliada ou divergente. No exemplo fictício abaixo, faltam cinco reais."
-        : "A sale stays pending until the payout arrives. The system compares the amounts and marks the transaction as matched or disputed. In this fictional example, the payout is five reais short."}</p>
-      <dl>
-        <div><dt>{pt ? "Previsto" : "Expected"}</dt><dd>R$ 120</dd></div>
-        <div><dt>{pt ? "Recebido" : "Received"}</dt><dd>R$ 115</dd></div>
-        <div><dt>{pt ? "Diferença" : "Difference"}</dt><dd>−R$ 5</dd></div>
-      </dl>
-      <p>{pt
-        ? "Para investigar, é possível filtrar as operações por situação, plataforma e conexão."
-        : "To investigate, filter transactions by status, platform and connection."}</p>
+        ? "Na demonstração, o painel destaca duas divergências em 14 operações. Para investigar, filtre as vendas por situação, plataforma ou conexão e compare o repasse previsto com o valor recebido."
+        : "The demo highlights two discrepancies across 14 transactions. Filter sales by status, platform or connection to compare expected payouts with the amounts received."}</p>
+      {screens.map((screen) => (
+        <figure key={screen.src}>
+          <a href={screen.src}>
+            <img src={screen.src} alt={screen[language]} loading="lazy" />
+          </a>
+          <figcaption>{screen[language]}</figcaption>
+        </figure>
+      ))}
       <h2>{pt ? "Eventos e sessões" : "Events and sessions"}</h2>
       <p>{pt
         ? "A API em Spring Boot processa os eventos de venda e repasse sem duplicar operações quando há reenvios. O servidor Express renderiza a interface Angular e mantém os dados da sessão no Redis."
