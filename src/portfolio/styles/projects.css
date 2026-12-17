@@ -70,7 +70,12 @@
   .project-art {
     height: 190px;
   }
+  .project-grid,
   .project-grid-featured .project-card {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+.project-grid:not(.project-grid-featured) .project-preview {
+  aspect-ratio: 2.2;
+  object-fit: contain;
 }

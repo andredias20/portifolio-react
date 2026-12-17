@@ -1,0 +1,61 @@
+.showcase {
+  max-width: 900px;
+  line-height: 1.7;
+}
+.showcase h2 { margin: 2rem 0 0.5rem; }
+.showcase p, .showcase figcaption { color: var(--muted); }
+.showcase a { color: var(--accent); text-decoration: underline; }
+.showcase figure { margin: 2rem 0; }
+.project-gallery {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.project-gallery a {
+  display: block;
+  position: relative;
+  height: clamp(210px, 48vw, 520px);
+  cursor: zoom-in;
+}
+.project-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.project-gallery a svg {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 7px;
+  background: var(--surface);
+  border-radius: 6px;
+}
+.project-gallery figcaption {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  text-align: center;
+  font-size: 14px;
+  border-top: 1px solid var(--border);
+}
+.project-gallery b {
+  color: var(--accent);
+  white-space: nowrap;
+  margin-right: 6px;
+}
+.project-gallery button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.project-gallery button:hover { border-color: var(--accent); }
+.project-gallery :focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }

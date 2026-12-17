@@ -17,11 +17,7 @@ export function ProjectCards({ language }: { language: Language }) {
             <img
               className="project-preview"
               src={project.preview}
-              alt={
-                language === "pt"
-                  ? `Arquitetura de ${project.title.pt}`
-                  : `Architecture of ${project.title.en}`
-              }
+              alt=""
               loading="lazy"
               width="880"
               height="360"
